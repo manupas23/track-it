@@ -60,12 +60,12 @@ where $n_0$ is the frame set in *t = 0 at frame* (the same for all objects) and 
 They are computed with **centred differences**: each point uses its previous and next neighbours. With $h_1 = t_i - t_{i-1}$ and $h_2 = t_{i+1} - t_i$ (which may differ if there are gaps):
 
 ```math
-v_{x,i} = \frac{x_{i+1} - x_{i-1}}{h_1 + h_2},
+v_{x,i} = \frac{1}{h_1 + h_2}\left(h_2\frac{x_i - x_{i-1}}{h_1} + h_1\frac{x_{i+1} - x_i}{h_2}\right),
 \qquad
 a_{x,i} = \frac{2}{h_1 + h_2}\left(\frac{x_{i+1} - x_i}{h_2} - \frac{x_i - x_{i-1}}{h_1}\right)
 ```
 
-and likewise for $y$. With a constant step $h_1 = h_2 = \Delta t$ they reduce to the usual formulas
+and likewise for $y$. These are the derivatives of the quadratic interpolant through the three points, evaluated at $t_i$. They recover constant-acceleration motion exactly even when frames are missing. With a constant step $h_1 = h_2 = \Delta t$ they reduce to the usual formulas
 
 ```math
 v_{x,i} = \frac{x_{i+1} - x_{i-1}}{2\,\Delta t},
@@ -123,3 +123,11 @@ which equals $1$ when the curve goes exactly through every point. In a quadratic
 | Wheel | Zoom; drag with the right or middle button to pan |
 | `F` | Fit the video to the window |
 | `Esc` | Stop autotracking |
+
+## Tests
+
+Run the kinematics regression tests with Node.js 18 or newer (no dependencies):
+
+```sh
+node --test tests/kinematics.test.js
+```
