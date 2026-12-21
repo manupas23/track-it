@@ -415,20 +415,7 @@ function computeRows(tr, frames) {
     const w = toWorld(tr.points[n]);
     return { frame: n, t: timeOf(n), x: w.x, y: w.y, r: Math.hypot(w.x, w.y) };
   });
-  for (let i = 0; i < rows.length; i++) {
-    const r = rows[i];
-    r.vx = r.vy = r.v = r.ax = r.ay = r.a = NaN;
-    if (i === 0 || i === rows.length - 1) continue;
-    const p = rows[i - 1], q = rows[i + 1];
-    const h1 = r.t - p.t, h2 = q.t - r.t;
-    r.vx = (q.x - p.x) / (h1 + h2);
-    r.vy = (q.y - p.y) / (h1 + h2);
-    r.v = Math.hypot(r.vx, r.vy);
-    r.ax = 2 * ((q.x - r.x) / h2 - (r.x - p.x) / h1) / (h1 + h2);
-    r.ay = 2 * ((q.y - r.y) / h2 - (r.y - p.y) / h1) / (h1 + h2);
-    r.a = Math.hypot(r.ax, r.ay);
-  }
-  return rows;
+  return addKinematics(rows);
 }
 
 const VARS = [
